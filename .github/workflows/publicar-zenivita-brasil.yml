@@ -14,7 +14,7 @@ jobs:
       - name: Extrair pacote preservando CNAME e paginas existentes
         run: |
           set -euo pipefail
-          ZIP="zenivita-brasil-premium-2026-12-29.zip"
+          ZIP="zenivita-brasil-club-1699-2026-12-29.zip"
           test -f "$ZIP"
           rm -rf /tmp/zenivita-pacote
           mkdir -p /tmp/zenivita-pacote
@@ -30,6 +30,10 @@ jobs:
           test -f "$SRC/index.html"
           echo "Conteudo do pacote:"
           find "$SRC" -type f | sort
+          echo "Conferindo CTAs checkout off=z5m5jj92:"
+          grep -R "z5m5jj92" "$SRC" || { echo "CTA off=z5m5jj92 nao encontrado no pacote"; exit 1; }
+          echo "Conferindo preco 16,99:"
+          grep -RE "16[,.]99" "$SRC" || { echo "Preco 16,99 nao encontrado no pacote"; exit 1; }
           rm -f "$SRC/CNAME"
           rm -rf "$SRC/.github"
           cp -a "$SRC"/. ./
@@ -41,5 +45,5 @@ jobs:
             echo "Nenhuma alteracao para publicar."
             exit 0
           fi
-          git commit -m "Publica Zenivita Brasil premium 2026-12-29"
+          git commit -m "Publica Zenivita Brasil club 16,99 2026-12-29"
           git push
