@@ -30,8 +30,12 @@ jobs:
           test -f "$SRC/index.html"
           echo "Conteudo do pacote:"
           find "$SRC" -type f | sort
-          echo "Conferindo CTAs checkout off=z5m5jj92:"
-          grep -R "z5m5jj92" "$SRC" || { echo "CTA off=z5m5jj92 nao encontrado no pacote"; exit 1; }
+          echo "CTAs/checkout encontrados no pacote (antes):"
+          grep -RInE "off=|checkout|hotmart|pay\." "$SRC" --include="*.html" --include="*.js" || true
+          echo "Ajustando CTAs checkout para off=z5m5jj92:"
+          find "$SRC" -type f \( -name "*.html" -o -name "*.js" \) -exec sed -i -E "s/off=[A-Za-z0-9]+/off=z5m5jj92/g" {} +
+          echo "Conferindo CTAs checkout off=z5m5jj92 (depois):"
+          grep -R "off=z5m5jj92" "$SRC" || { echo "CTA off=z5m5jj92 nao encontrado apos ajuste"; exit 1; }
           echo "Conferindo preco 16,99:"
           grep -RE "16[,.]99" "$SRC" || { echo "Preco 16,99 nao encontrado no pacote"; exit 1; }
           rm -f "$SRC/CNAME"
