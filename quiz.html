@@ -2,7 +2,7 @@
 <script>
 const qs=[["Como está seu intestino?",["Inchado no fim do dia","Irregular","Bem, no geral"]],["E o sono?",["Acordo cansada","Acordo de madrugada","Durmo bem"]],["Sua mente?",["Acelerada / ansiosa","Névoa mental","Calma"]],["Sua energia?",["Baixa o dia todo","Cai à tarde","Boa"]],["Seu corpo?",["Rigidez / articulações","Peso travado","Me movo bem"]],["O que você mais quer?",["Leveza","Descanso","Calma e foco"]]];
 let i=0,a=[];const q=document.getElementById('q'),r=document.getElementById('r');
-function show(){if(i>=qs.length){q.innerHTML='';r.innerHTML="<h3>Seu mapa está pronto</h3><p>Sua rota começa pelo <b>Mês 1 — Intestino Leve</b>, com os pilares <b>Comida real</b> e <b>Água</b>, e o Momento Vita toda manhã às 7h.</p><a class='btn' href='club.html'>Ver o Club — R$ 27/mês</a>";return}
+function show(){if(i>=qs.length){q.innerHTML='';r.innerHTML="<h3>Seu mapa está pronto</h3><p>Sua rota começa pelo <b>Mês 1 — Intestino Leve</b>, com os pilares <b>Comida real</b> e <b>Água</b>, e o Momento Vita toda manhã às 7h.</p><a class='btn' href='club.html'>Ver o Club — R$ 16,99/mês</a>";return}
 q.innerHTML="<p class='eyebrow'>Pergunta "+(i+1)+" de "+qs.length+"</p><h3>"+qs[i][0]+"</h3>"+qs[i][1].map(x=>"<button class='btn' style='display:block;width:100%;text-align:left;background:#fffdf8' onclick='a.push(this.innerText);i++;show()'>"+x+"</button>").join('')}
 show();
 </script><footer><div class='wrap'><b>ZENIVITA BRASIL</b> · zenivita.com.br<br>Conteúdo educativo de bem-estar e hábitos. Não é atendimento médico, não diagnostica, não trata e não substitui seu profissional de saúde. Sinais de alerta: procure atendimento.<br>PRÉVIA — nada publicado.</div></footer></body></html>
