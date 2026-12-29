@@ -1,0 +1,45 @@
+name: Publicar Zenivita Brasil
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair pacote preservando CNAME e paginas existentes
+        run: |
+          set -euo pipefail
+          ZIP="zenivita-brasil-premium-2026-12-29.zip"
+          test -f "$ZIP"
+          rm -rf /tmp/zenivita-pacote
+          mkdir -p /tmp/zenivita-pacote
+          unzip -q "$ZIP" -d /tmp/zenivita-pacote
+          rm -rf /tmp/zenivita-pacote/__MACOSX
+          SRC="/tmp/zenivita-pacote"
+          if [ ! -f "$SRC/index.html" ]; then
+            TOP="$(find "$SRC" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+            if [ -n "$TOP" ] && [ -f "$TOP/index.html" ]; then
+              SRC="$TOP"
+            fi
+          fi
+          test -f "$SRC/index.html"
+          echo "Conteudo do pacote:"
+          find "$SRC" -type f | sort
+          rm -f "$SRC/CNAME"
+          rm -rf "$SRC/.github"
+          cp -a "$SRC"/. ./
+          rm -f "$ZIP"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteracao para publicar."
+            exit 0
+          fi
+          git commit -m "Publica Zenivita Brasil premium 2026-12-29"
+          git push
